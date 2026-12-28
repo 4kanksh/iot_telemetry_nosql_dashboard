@@ -252,7 +252,8 @@ elif page == "Aggregation Lab":
       "Join events with registered device details":"$lookup joins telemetry events to the devices collection using device_id.",
       "Facet dashboard summary":"$facet runs multiple summary pipelines in one aggregation: counts by type, temperature by building and latest events."
     }
-    st.info(explanations[selected])
+    # Escape "$" so Streamlit does not render operator names as LaTeX math
+    st.info(explanations[selected].replace("$", r"\$"))
     pipeline = pipelines[selected]
     with st.expander("View MongoDB aggregation pipeline"):
         st.json(pipeline)
